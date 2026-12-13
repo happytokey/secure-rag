@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/securerag
+    username: securerag
+    password: ${PG_PASSWORD:securerag_dev}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+securerag:
+  demo-password: ${DEMO_PASSWORD:demo123}
+  # NL2SQL 执行专用只读数据源（最小权限）
+  readonly-datasource:
+    url: jdbc:postgresql://localhost:5432/securerag
+    username: securerag_readonly
+    password: ${PG_READONLY_PASSWORD:change_me_readonly}

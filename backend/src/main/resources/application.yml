@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: secure-rag
+  profiles:
+    include: db
+  ai:
+    # 大模型接口报 5xx 时只重试 1 次（默认 10 次、指数退避，前端会卡很久）
+    retry:
+      max-attempts: 2
+      backoff:
+        initial-interval: 1s
+        multiplier: 2
+        max-interval: 4s
+    openai:
+      # 对话模型：任选 OpenAI 兼容服务（如 DeepSeek）。Key 只通过环境变量传入
+      base-url: ${AI_BASE_URL:https://api.deepseek.com}
+      api-key: ${AI_API_KEY:replace-me}
+      chat:
+        options:
+          model: ${AI_CHAT_MODEL:deepseek-chat}
+      # 向量模型：DeepSeek 没有 Embedding 接口，需要单独配置另一个服务
+      # 输出维度必须是 1024（与 V1__schema.sql 的 vector(1024) 一致）
+      embedding:
+        base-url: ${AI_EMBED_BASE_URL:http://localhost:11434}
+        api-key: ${AI_EMBED_API_KEY:ollama}
+        options:
+          model: ${AI_EMBED_MODEL:bge-m3}
+
+securerag:
+  rag:
+    # 余弦距离门槛（bge-m3 实测得出）；换 Embedding 模型后需要重新标定
+    max-distance: ${SECURERAG_RAG_MAX_DISTANCE:0.40}
+
+server:
+  port: 8080

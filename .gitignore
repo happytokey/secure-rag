@@ -1,0 +1,24 @@
+# 构建产物
+target/
+frontend/dist/
+node_modules/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 密钥与本地配置（绝不提交）
+.env
+.env.*
+!.env.example
+backend/start.cmd
+.cursor/mcp.json
+claude_desktop_config.json
+
+# 日志
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,20 @@
+# MCP stdio 模式：由 Claude Desktop / Cursor 以子进程方式启动
+# stdout 是 MCP 协议通道，必须保持干净：关闭 banner、关闭控制台日志
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  ai:
+    mcp:
+      server:
+        enabled: true
+        name: securerag
+        version: 0.1.0
+        type: SYNC
+        stdio: true
+
+logging:
+  pattern:
+    console: ""
+  file:
+    name: ${java.io.tmpdir}/securerag-mcp.log
